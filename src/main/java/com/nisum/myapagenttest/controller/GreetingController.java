@@ -12,6 +12,8 @@ import java.util.Map;
 @RequestMapping("/api/greet")
 public class GreetingController {
 
+    // REVIEW: this endpoint uses direct mapping without validation.
+    // Consider adding input validation and a service layer for formatting.
     @GetMapping("/{name}")
     public ResponseEntity<Map<String, String>> greet(@PathVariable String name) {
         return ResponseEntity.ok(Map.of(
