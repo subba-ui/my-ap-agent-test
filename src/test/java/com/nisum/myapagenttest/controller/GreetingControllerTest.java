@@ -22,4 +22,13 @@ class GreetingControllerTest {
                 .andExpect(jsonPath("$.message").value("Hello, World!"))
                 .andExpect(jsonPath("$.status").value("success"));
     }
+
+    // REVIEW: add parameterized tests for other names and invalid inputs.
+    @Test
+    void hello_returnsHelloEndpointMessage() throws Exception {
+        mockMvc.perform(get("/api/greet/hello/World"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.message").value("Hello endpoint says hi to World"))
+                .andExpect(jsonPath("$.status").value("success"));
+    }
 }
