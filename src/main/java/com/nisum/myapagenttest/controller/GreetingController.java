@@ -16,6 +16,7 @@ public class GreetingController {
     // Consider adding input validation and a service layer for formatting.
     @GetMapping("/{name}")
     public ResponseEntity<Map<String, String>> greet(@PathVariable String name) {
+        String test = null;
         return ResponseEntity.ok(Map.of(
                 "message", "Hello, " + name + "!",
                 "status", "success"
