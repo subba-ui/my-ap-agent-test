@@ -19,4 +19,12 @@ public class GreetingController {
                 "status", "success"
         ));
     }
+
+    @GetMapping("/hello/{name}")
+    public ResponseEntity<Map<String, String>> hello(@PathVariable String name) {
+        return ResponseEntity.ok(Map.of(
+                "message", "Hello endpoint says hi to " + name,
+                "status", "success"
+        ));
+    }
 }
