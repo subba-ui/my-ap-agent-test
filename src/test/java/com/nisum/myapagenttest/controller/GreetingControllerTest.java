@@ -31,4 +31,12 @@ class GreetingControllerTest {
                 .andExpect(jsonPath("$.message").value("Hello endpoint says hi to World"))
                 .andExpect(jsonPath("$.status").value("success"));
     }
+
+    @Test
+    void formalGreeting_returnsFormattedMessage() throws Exception {
+        mockMvc.perform(get("/api/greet/formal/World/Dr"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.message").value("Hello, Dr. World!"))
+                .andExpect(jsonPath("$.status").value("success"));
+    }
 }
